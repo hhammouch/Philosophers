@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 15:36:06 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/14 20:42:46 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/14 21:10:36 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ void	my_usleep(uint64_t time_in_ms, t_philo *philo)
 		pthread_mutex_lock(&philo->data->die);
 		if (philo->data->dead)
 		{
-			pthread_mutex_lock(&philo->data->die);
+			pthread_mutex_unlock(&philo->data->die);
 			break ;
 		}
 		pthread_mutex_unlock(&philo->data->die);
@@ -80,4 +80,20 @@ void	my_usleep(uint64_t time_in_ms, t_philo *philo)
 			break ;
 		usleep(100); //sleep 100 microseconds
 	}
+}
+void	clean_all(t_info *data)
+{
+	int	i;
+
+	i = 0;
+	while (i < data->philo_num)
+	{
+		pthread_mutex_destroy(&data->forks[i]);
+		pthread_mutex_destroy(&data->philos[i].lock);
+		i++;
+	}
+	pthread_mutex_destroy(&data->write);
+	pthread_mutex_destroy(&data->lock);
+	free(data->philos);
+	free(data->forks);
 }

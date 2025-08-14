@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/22 22:31:34 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/14 21:00:34 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/14 21:10:41 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,13 +34,13 @@ void	eat(t_philo *philo)
 	pthread_mutex_unlock(philo->l_fork);
 }
 
-void	*routine(void *arge)
+void	*routine(void *arg)
 {
 	t_philo	*philo;
 	int		finished;
 
 	finished = 0;
-	philo = (t_philo *)arge;
+	philo = (t_philo *)arg;
 	if (philo->data->philo_num == 1)
 	{
 		pthread_mutex_lock(philo->l_fork);
@@ -83,17 +83,7 @@ void	simulation_start(t_info *data)
 	while (i < data->philo_num)
 		pthread_join(data->philos[i++].tid, NULL);
 	pthread_join(t_monitor, NULL);
-	i = 0;
-	while (i < data->philo_num)
-	{
-		pthread_mutex_destroy(&data->forks[i]);
-		pthread_mutex_destroy(&data->philos[i].lock);
-		i++;
-	}
-	pthread_mutex_destroy(&data->write);
-	pthread_mutex_destroy(&data->lock);
-	free(data->philos);
-	free(data->forks);
+	clean_all(data);
 }
 
 int	main(int argc, char **argv)
@@ -104,7 +94,7 @@ int	main(int argc, char **argv)
 		return (printf("Wrong arguments number\n"));
 	if (args_parse(argc, argv, &data))
 		return (1);
-	if (philos_init(&data) || data_init(&data))
+	if (data_init(&data) || philos_init(&data))
 		return (1);
 	simulation_start(&data);
 	return (0);

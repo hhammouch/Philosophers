@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/22 22:29:12 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/14 20:42:59 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/14 21:10:39 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,9 +62,10 @@ int			ft_atoi(const char *str);
 int			data_init(t_info *data);
 int			philos_init(t_info *data);
 uint64_t	get_time(void);
-void		*monitor(void *arge);
+void		*monitor(void *arg);
 void		status_print(t_philo *philo, char *msg);
 void		my_usleep(uint64_t time_in_ms, t_philo *philo);
+void		clean_all(t_info *data);
 
 
 #endif

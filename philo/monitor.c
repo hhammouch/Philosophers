@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 20:10:32 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/14 20:19:29 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/14 21:10:43 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,14 +41,14 @@ static int	check_death_philo(t_info *data, int i, int is_full)
 	return (0);
 }
 
-void	*monitor(void *arge)
+void	*monitor(void *arg)
 {
 	t_info	*data;
 	int		i;
 	int		result;
 	int		full_count;
 
-	data = (t_info *)arge;
+	data = (t_info *)arg;
 	while (1)
 	{
 		full_count = 0;
