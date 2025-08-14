@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/13 09:54:49 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/13 11:19:22 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/14 20:59:12 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,14 +39,14 @@ int	args_parse(int argc, char **argv, t_info *data)
 		if (!is_num(argv[i++]))
 			return (printf("Invalid Arguments\n"), 1);
 	data->philo_num = ft_atoi(argv[1]);
-	data->time_to_die = ft_atoi(argv[2]);
+	data->death_time = ft_atoi(argv[2]);
 	data->time_to_eat = ft_atoi(argv[3]);
 	data->time_to_sleep = ft_atoi(argv[4]);
 	if (argc == 6)
 		data->meals_num = ft_atoi(argv[5]);
 	else
 		data->meals_num = -1;
-	if (data->philo_num < 1 || data->philo_num > 200 || data->time_to_die <= 0
+	if (data->philo_num < 1 || data->philo_num > 200 || data->death_time <= 0
 		|| data->time_to_eat <= 0 || data->time_to_sleep <= 0
 		|| (argc == 6 && data->meals_num <= 0))
 		return (printf("Invalid Arguments\n"), 1);

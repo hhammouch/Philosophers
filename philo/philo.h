@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/22 22:29:12 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/13 11:19:52 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/14 20:42:59 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,13 +42,13 @@ typedef struct s_philo
 typedef struct s_info
 {
 	int					philo_num;
-	uint64_t			time_to_die;
+	uint64_t			death_time;
 	uint64_t			time_to_eat;
 	uint64_t			time_to_sleep;
 	int					meals_num;
 	int					dead;
 	int					finished;
-	uint64_t			simulation_start;
+	uint64_t			simulat_start;
 	t_philo				*philos;
 	pthread_mutex_t		*forks;
 	pthread_mutex_t		die;
@@ -57,7 +57,14 @@ typedef struct s_info
 }		t_info;
 
 // Function prototypes
-int	args_parse(int argc, char **argv, t_info *data);
-int	ft_atoi(const char *str);
+int			args_parse(int argc, char **argv, t_info *data);
+int			ft_atoi(const char *str);
+int			data_init(t_info *data);
+int			philos_init(t_info *data);
+uint64_t	get_time(void);
+void		*monitor(void *arge);
+void		status_print(t_philo *philo, char *msg);
+void		my_usleep(uint64_t time_in_ms, t_philo *philo);
+
 
 #endif
