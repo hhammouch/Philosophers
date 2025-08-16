@@ -6,11 +6,12 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/22 22:31:34 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/14 21:10:41 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/16 11:13:46 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
+
 void	eat(t_philo *philo)
 {
 	pthread_mutex_lock(philo->l_fork);
@@ -22,8 +23,8 @@ void	eat(t_philo *philo)
 	philo->time_to_die = get_time() + philo->data->death_time;
 	status_print(philo, "is eating");
 	philo->eat_count++;
-	if (philo->eat_count >= philo->data->meals_num && 
-		philo->data->meals_num != -1)
+	if (philo->eat_count >= philo->data->meals_num
+		&& philo->data->meals_num != -1)
 		philo->is_full = 1;
 	pthread_mutex_unlock(&philo->lock);
 	my_usleep(philo->data->time_to_eat, philo);

@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 15:36:06 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/14 21:10:36 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/16 11:18:17 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,9 +78,10 @@ void	my_usleep(uint64_t time_in_ms, t_philo *philo)
 		current = get_time();
 		if ((current - start) >= time_in_ms)
 			break ;
-		usleep(100); //sleep 100 microseconds
+		usleep(100);
 	}
 }
+
 void	clean_all(t_info *data)
 {
 	int	i;

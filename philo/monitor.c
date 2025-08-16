@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 20:10:32 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/14 21:10:43 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/16 11:11:36 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ void	*monitor(void *arg)
 		}
 		pthread_mutex_lock(&data->lock);
 		if (data->meals_num != -1 && full_count == data->philo_num)
-			return (data->finished = 1, 
+			return (data->finished = 1,
 				pthread_mutex_unlock(&data->lock), NULL);
 		pthread_mutex_unlock(&data->lock);
 		usleep(10);

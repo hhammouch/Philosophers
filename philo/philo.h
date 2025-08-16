@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/22 22:29:12 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/14 21:10:39 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/16 11:13:05 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,9 +29,8 @@ typedef struct s_philo
 	pthread_t			tid;
 	int					phid;
 	int					eat_count;
-	int					status;
-	int					is_full;
-	int					eating;
+	int					is_full;		// flagfull
+	int					eating;			// flageting
 	uint64_t			time_to_die;
 	uint64_t			last_meal;
 	pthread_mutex_t		*l_fork;
@@ -46,8 +45,8 @@ typedef struct s_info
 	uint64_t			time_to_eat;
 	uint64_t			time_to_sleep;
 	int					meals_num;
-	int					dead;
-	int					finished;
+	int					dead;			// flag ifdead
+	int					finished;		// flag feat
 	uint64_t			simulat_start;
 	t_philo				*philos;
 	pthread_mutex_t		*forks;
@@ -66,6 +65,5 @@ void		*monitor(void *arg);
 void		status_print(t_philo *philo, char *msg);
 void		my_usleep(uint64_t time_in_ms, t_philo *philo);
 void		clean_all(t_info *data);
-
 
 #endif
